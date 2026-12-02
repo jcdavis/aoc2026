@@ -9,15 +9,27 @@ def main():
     colors = 'roygbv'
     pos = 0
     dist = 0
+    counts = defaultdict(int)
+
     with open(args.file) as file:
         for c in file.readlines()[0].strip():
-            idx = colors.find(c)
-            if idx == pos:
-                dist += len(colors)
-            else:
-                dist += (idx - pos + len(colors)) % len(colors)
-                pos = idx
-            #print(f'saw {c} traveled {dist} now as {pos}')
+            counts[c] += 1
+
+        while len(counts) > 0:
+            maxdist = 0
+            next_color = -1
+            for c in counts.keys():
+                idx = colors.find(c)
+                d = len(colors) if idx == pos else (idx - pos + len(colors)) % len(colors)
+                if d > maxdist:
+                    maxdist = d
+                    next_color = idx
+            counts[colors[next_color]] -= 1
+            if counts[colors[next_color]] == 0:
+                del(counts[colors[next_color]])
+            dist += maxdist
+            pos = next_color
+
     print(dist)
 
 
