@@ -18,9 +18,7 @@ def main():
                     indices.append((i, j))
 
     squares = 0
-    for (i, _) in enumerate(lines):
-        for (j, _) in enumerate(lines[0]):
-            if lines[i][j] == '#':
+    for (i, j) in indices:
                 for (oi, oj) in indices:
                     if oi > i and oj >= j:
                         di = oi - i
