@@ -18,8 +18,8 @@ def main():
                     indices.append((i, j))
 
     squares = 0
-    for (i, j) in indices:
-                for (oi, oj) in indices:
+    for (ii, (i, j)) in enumerate(indices):
+                for (oi, oj) in indices[ii+1:]:
                     if oi > i and oj >= j:
                         di = oi - i
                         dj = oj - j
