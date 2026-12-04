@@ -25,13 +25,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('file')
     args = parser.parse_args()
-
-    costs = 0
     with open(args.file) as file:
-        for line in file.readlines():
-            costs += min_cost(line.strip())
-
-    print(costs)
+        all = "".join([f.strip() for f in file.readlines()])
+        print(min_cost(all))
 
 if __name__ == "__main__":
     main()
